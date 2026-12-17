@@ -1,105 +1,37 @@
 @use '../mastodon/tokens/theme/utils';
 
 @mixin dark {
-  --base-color-bg: var(--color-black);
-  --base-color-bg-desktop: var(--base-color-bg);
-  --base-color-fg: var(--color-white);
-  --base-color-fg-on-accent: #151515;
-  --base-color-fg-accent: #d7d7d7;
-  --base-color-bg-accent: #e5e5e5;
-  --base-color-danger: #ff8fa1;
-
-  // Text
-  --color-text-secondary: #c2c2c2;
-  --color-text-tertiary: #9b9b9b;
-  --color-text-inverted: #151515;
-  --color-text-brand-soft: #e5e5e5;
-  --color-text-brand-on-inverted: #4c4c4c;
-  --color-text-on-error-base: var(--color-white);
-  --color-text-warning: #ffd166;
-  --color-text-on-warning-base: #151515;
-  --color-text-success: #79bd9a;
-  --color-text-on-success-base: #151515;
-  --color-text-disabled: #707070;
-  --color-text-on-disabled: #b5b5b5;
-  --color-text-bookmark-highlight: var(--color-text-error);
-  --color-text-favourite-highlight: var(--color-text-warning);
-  --color-text-on-media: var(--color-white);
-
-  // Backgrounds
-  --overlay-strength-secondary: 8%;
-  --color-bg-secondary: #151515;
-  --color-bg-tertiary: #242424;
-  --color-bg-inverted: var(--color-white);
-  --color-bg-overlay-base: #{utils.css-alpha(var(--color-black), 70%)};
-  --color-bg-overlay-highlight: #{utils.css-alpha(var(--color-white), 8%)};
-  --color-bg-overlay: var(--color-black);
-  --color-bg-media-base: var(--color-black);
-  --color-bg-media: #{utils.css-alpha(var(--color-black), 75%)};
-  --color-bg-disabled: #3a3a3a;
-
-  // Accent and feedback backgrounds
-  --color-bg-brand-base-hover: var(--color-white);
-  --color-bg-brand-soft: #2b2b2b;
-  --color-bg-brand-softest: #151515;
-  --color-bg-error-base: #df405a;
-  --color-bg-error-base-hover: #f15a73;
-  --color-bg-error-soft: #42141d;
-  --color-bg-error-softest: #210a0f;
-  --color-bg-warning-base: #ca8f04;
-  --color-bg-warning-soft: #3a2a08;
-  --color-bg-warning-softest: #1d1504;
-  --color-bg-success-base: #79bd9a;
-  --color-bg-success-soft: #163326;
-  --color-bg-success-softest: #0b1a13;
-
-  // Borders
-  --color-border-primary: #333;
-  --color-border-brand: #b5b5b5;
-  --color-border-brand-soft: #4c4c4c;
-  --color-border-error: #ff8fa1;
-  --color-border-media: rgb(255 255 255 / 18%);
-  --color-border-error-soft: #{utils.css-alpha(var(--color-border-error), 50%)};
-  --color-border-warning-soft: #{utils.css-alpha(var(--color-text-warning), 50%)};
-  --color-border-success-soft: #2c6b4a;
-
-  // Shadows
-  --shadow-strength-primary: 90%;
-  --color-shadow-primary: #{utils.css-alpha(
-      var(--color-black),
-      var(--shadow-strength-primary)
-    )};
-  --dropdown-shadow:
-    0 20px 25px -5px var(--color-shadow-primary),
-    0 8px 10px -6px var(--color-shadow-primary);
-  --overlay-icon-shadow: drop-shadow(0 0 8px var(--color-shadow-primary));
-
-  // Charts
-  --color-graph-primary-stroke: var(--color-text-brand);
-  --color-graph-primary-fill: var(--color-bg-brand-softest);
-  --color-graph-warning-stroke: var(--color-text-warning);
-  --color-graph-warning-fill: var(--color-bg-warning-softest);
-  --color-graph-disabled-stroke: var(--color-text-disabled);
-  --color-graph-disabled-fill: var(--color-bg-disabled);
-
-  // Rich text
-  --rich-text-container-color: rgb(43 43 43 / 100%);
-  --rich-text-text-color: rgb(229 229 229 / 100%);
-  --rich-text-decorations-color: rgb(112 112 112 / 100%);
+  --base-color-bg: #181818;
+  --base-color-bg-desktop: #080808;
+  --base-color-fg: #ededed;
+  --base-color-fg-accent: #bfbfbf;
+  --base-color-bg-accent: #ccc;
+  --color-text-disabled: #595959;
+  --color-text-on-disabled: #b2b2b2;
+  --color-bg-disabled: #444;
+  --color-border-brand-soft: var(--color-border-primary);
+  --rich-text-container-color: var(--color-bg-highlight-solid);
+  --rich-text-text-color: var(--color-text-brand);
+  --rich-text-decorations-color: #747474;
 
   @include utils.high-contrast {
-    --color-text-status-links: var(--color-white);
-    --color-border-primary: #707070;
+    --base-color-bg-accent: #e6e6e6;
   }
 }
 
 @mixin light {
-  --base-color-bg-desktop: #f5f5f5;
-  --base-color-fg: #151515;
-  --base-color-fg-accent: #333;
-  --base-color-bg-accent: #4c4c4c;
+  --base-color-bg-desktop: #f8f8f8;
+  --base-color-fg: #222;
+  --base-color-fg-accent: #4d4d4d;
+  --base-color-bg-accent: #666;
+  --color-text-disabled: #b3b3b3;
+  --color-text-on-disabled: #333;
+  --color-bg-disabled: #999;
+  --rich-text-container-color: var(--color-bg-highlight-solid);
+  --rich-text-text-color: var(--color-text-brand);
+  --rich-text-decorations-color: #a6a6a6;
 
   @include utils.high-contrast {
-    --base-color-bg-accent: var(--color-black);
+    --base-color-bg-accent: #4d4d4d;
   }
 }
