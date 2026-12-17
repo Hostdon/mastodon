@@ -5,7 +5,7 @@ import { browserHistory } from 'mastodon/components/router';
 import api from '../api';
 
 import { showAlert } from './alerts';
-import { ensureComposeIsVisible, setComposeToStatus } from './compose';
+import { setComposeToStatus } from './compose';
 import { importFetchedStatus, importFetchedAccount } from './importer';
 import { fetchContext } from './statuses_typed';
 import { deleteFromTimelines } from './timelines';
@@ -61,11 +61,13 @@ export function fetchStatusRequest(id, skipLoading) {
  * @param {boolean} [options.forceFetch]
  * @param {boolean} [options.alsoFetchContext]
  * @param {string | null | undefined} [options.parentQuotePostId]
+ * @param {() => void} [options.onSuccess]
  */
 export function fetchStatus(id, {
   forceFetch = false,
   alsoFetchContext = true,
   parentQuotePostId,
+  onSuccess,
 } = {}) {
   return (dispatch, getState) => {
     const skipLoading = !forceFetch && getState().getIn(['statuses', id], null) !== null;
@@ -83,6 +85,7 @@ export function fetchStatus(id, {
     api().get(`/api/v1/statuses/${id}`).then(response => {
       dispatch(importFetchedStatus(response.data));
       dispatch(fetchStatusSuccess(skipLoading));
+      onSuccess?.();
     }).catch(error => {
       dispatch(fetchStatusFail(id, error, skipLoading, parentQuotePostId));
       if (error.status === 404)
@@ -134,7 +137,6 @@ export const editStatus = (id) => (dispatch, getState) => {
 
   api().get(`/api/v1/statuses/${id}/source`).then(response => {
     dispatch(fetchStatusSourceSuccess());
-    ensureComposeIsVisible(getState);
     dispatch(setComposeToStatus(status, response.data.text, response.data.spoiler_text));
   }).catch(error => {
     dispatch(fetchStatusSourceFail(error));
@@ -171,7 +173,6 @@ export function deleteStatus(id, withRedraft = false) {
 
       if (withRedraft) {
         dispatch(redraft(status, response.data.text, response.data.quote?.quoted_status?.id));
-        ensureComposeIsVisible(getState);
       } else {
         dispatch(showAlert({ message: messages.deleteSuccess }));
       }

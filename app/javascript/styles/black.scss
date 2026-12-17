@@ -1,11 +1,6 @@
-@use 'application';
-@use 'black/variables';
+@forward 'black/variables';
 
-// Fix QR code visibility in black theme
-.qr-code {
-  background: #fff !important;
-
-  svg path {
-    fill: #000;
-  }
+// Keep the QR code visible against its white background.
+[data-theme-color='black'] .qr-code svg path {
+  fill: #000;
 }
