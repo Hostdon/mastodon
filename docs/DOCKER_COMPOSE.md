@@ -12,7 +12,7 @@ cp .env.production.compose.sample .env.production
 openssl rand -hex 32
 ```
 
-生成した値を `.env.production` の `DB_PASS` に設定します。`LOCAL_DOMAIN` に公開ドメインを指定し、`SMTP_*` にメール配信サービスの接続情報を設定します。連合を開始した後も `LOCAL_DOMAIN` は同じ値を使い続けます。
+生成した値を `.env.production` の `DB_PASS` に設定します。空のデータディレクトリから PostgreSQL を初期化するにはパスワードが必要です。`LOCAL_DOMAIN` に公開ドメインを指定し、`SMTP_*` にメール配信サービスの接続情報を設定します。連合を開始した後も `LOCAL_DOMAIN` は同じ値を使い続けます。
 
 ```sh
 docker compose --env-file .env.production build web streaming
@@ -60,7 +60,9 @@ docker compose --env-file .env.production up -d --wait
 
 PostgreSQL、Redis、ローカルのアップロードはそれぞれ `./postgres14`、`./redis`、`./public/system` に保存します。Elasticsearch のインデックスは名前付きボリューム `elasticsearch` に保存され、Mastodon のデータベースから再作成できます。
 
-旧 Compose から切り替える場合は、既存のデータディレクトリと `.env.production` を引き継ぎます。ドメイン、秘密鍵、暗号化キー、ストレージ設定は既存インスタンスの値を使います。`DB_USER` と `DB_NAME` は既存の PostgreSQL ロールとデータベースに合わせます。旧構成で `DB_PASS` が空だった場合も、Compose の起動には値が必要です。既存の `pg_hba.conf` がパスワード認証を使う場合は、`DB_PASS` をロールのパスワードに合わせます。`POSTGRES_*` の値は空のデータディレクトリを初期化する際に使われます。 [PostgreSQL 公式イメージの環境変数](https://hub.docker.com/_/postgres#environment-variables)
+旧 Compose から切り替える場合は、既存のデータディレクトリと `.env.production` を引き継ぎます。ドメイン、秘密鍵、暗号化キー、ストレージ設定は既存インスタンスの値を使います。
+
+`DB_USER` と `DB_NAME` は既存の PostgreSQL ロールとデータベースに合わせます。従来の `trust` 認証で接続できていた場合は、`DB_PASS` を空欄または未設定のまま使えます。パスワード認証を使う場合は、`DB_PASS` をロールのパスワードに合わせます。`POSTGRES_*` の値は空のデータディレクトリを初期化する際に使われます。 [PostgreSQL 公式イメージの環境変数](https://hub.docker.com/_/postgres#environment-variables)
 
 更新前に `.env.production` とアップロード先をバックアップし、PostgreSQL のダンプをリポジトリの外へ保存します。 [Mastodon のバックアップ手順](https://docs.joinmastodon.org/admin/backups/)
 

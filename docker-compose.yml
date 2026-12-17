@@ -6,7 +6,7 @@ x-mastodon: &mastodon
   environment:
     DB_USER: ${DB_USER:-mastodon}
     DB_NAME: ${DB_NAME:-mastodon_production}
-    DB_PASS: ${DB_PASS:?Set DB_PASS in .env.production and pass --env-file .env.production}
+    DB_PASS: ${DB_PASS:-}
   networks:
     - external_network
     - internal_network
@@ -44,7 +44,8 @@ services:
     environment:
       POSTGRES_USER: ${DB_USER:-mastodon}
       POSTGRES_DB: ${DB_NAME:-mastodon_production}
-      POSTGRES_PASSWORD: ${DB_PASS:?Set DB_PASS in .env.production and pass --env-file .env.production}
+      # The PostgreSQL entrypoint requires a password when initializing an empty data directory.
+      POSTGRES_PASSWORD: ${DB_PASS:-}
 
   redis:
     restart: always
