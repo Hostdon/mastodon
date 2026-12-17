@@ -3,7 +3,8 @@
 Paperclip::DataUriAdapter.register
 Paperclip::ResponseWithLimitAdapter.register
 
-PATH = ENV['MEDIA_NAMESPACE'] + '/:prefix_url:class/:attachment/:id_partition/:style/:filename'
+PATH = ':prefix_url:class/:attachment/:id_partition/:style/:filename'
+object_storage_path = [ENV['MEDIA_NAMESPACE'].presence, PATH].compact.join('/')
 
 Paperclip.interpolates :filename do |attachment, style|
   if style == :original
@@ -31,7 +32,7 @@ end
 
 Paperclip::Attachment.default_options.merge!(
   use_timestamp: false,
-  path: PATH,
+  path: object_storage_path,
   storage: :fog
 )
 
@@ -42,7 +43,7 @@ if ENV['S3_ENABLED'] == 'true'
   s3_protocol = ENV.fetch('S3_PROTOCOL') { 'https' }
   s3_hostname = ENV.fetch('S3_HOSTNAME') { "s3-#{s3_region}.amazonaws.com" }
 
-  Paperclip::Attachment.default_options[:path] = ENV.fetch('S3_KEY_PREFIX') + "/#{PATH}" if ENV.key?('S3_KEY_PREFIX')
+  Paperclip::Attachment.default_options[:path] = "#{ENV.fetch('S3_KEY_PREFIX')}/#{object_storage_path}" if ENV.key?('S3_KEY_PREFIX')
 
   Paperclip::Attachment.default_options.merge!(
     storage: :s3,
