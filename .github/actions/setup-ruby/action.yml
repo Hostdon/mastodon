@@ -1,9 +1,6 @@
 name: 'Setup Ruby'
 description: 'Setup a Ruby environment ready to run the Mastodon code'
 inputs:
-  ruby-version:
-    description: The Ruby version to install
-    default: '.ruby-version'
   additional-system-dependencies:
     description: 'Additional packages to install'
 
@@ -16,7 +13,6 @@ runs:
         printf "https://archive.ubuntu.com/ubuntu/\tpriority:1\nhttps://security.ubuntu.com/ubuntu/\tpriority:2\nhttp://azure.archive.ubuntu.com/ubuntu/\tpriority:3\n" | sudo tee /etc/apt/apt-mirrors.txt
         sudo apt-get update
         sudo apt-get install --no-install-recommends -y \
-          libicu-dev \
           libidn11-dev \
           libvips42 \
           libheif-plugin-aomdec \
@@ -24,8 +20,6 @@ runs:
           ${{ inputs.additional-system-dependencies }}
 
     - name: Set up Ruby
-      uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0 # v1.342.0
+      uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
       with:
-        ruby-version: ${{ inputs.ruby-version }}
         bundler-cache: true
-        cache-version: 4.3
