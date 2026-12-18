@@ -38,9 +38,6 @@ stats.html
 node_modules/
 /build/
 
-# Ignore Vagrant files
-.vagrant/
-
 # Ignore IDE files
 .vscode/
 .idea/
@@ -74,10 +71,6 @@ yarn-debug.log
 !.yarn/sdks
 !.yarn/versions
 
-# Ignore vagrant log files
-*-cloudimg-console.log
-
 # Ignore Docker option files
 docker-compose.override.yml
-.github
 .rspec-local
